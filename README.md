@@ -38,9 +38,10 @@ Every 10 s the latest reading replaces `/devices/<ROLLNO>/latest` and is added t
 - DRC: **0 violations, 0 unconnected pads** (`pcb/drc.rpt`)
 - Voltage divider: R1 = 100 kΩ, R2 = 22 kΩ, so 15 V becomes 2.70 V at the ADC (below 3.3 V). The full calculation is in `notes.txt`.
 
-![Schematic](images/schematic.png)
+![Schematic](images/schematic_zommed.png)
 
-![PCB layout](images/pcb_layout.png)
+![PCB layout](images/pcb_zommed.png)
+![PCB layout](images/pcb_3d.png)
 
 ## Files
 

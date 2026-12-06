@@ -40,7 +40,7 @@ Every 10 s the latest reading replaces `/devices/<ROLLNO>/latest` and is added t
 
 ![Schematic](images/schematic_zommed.png)
 
-![PCB layout](images/pcb_zommed.png)
+![PCB layout](images/pcb_zommed_in.png)
 ![PCB layout](images/pcb_3d.png)
 
 ## Files

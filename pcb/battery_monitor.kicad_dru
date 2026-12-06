@@ -1,0 +1,31 @@
+(version 1)
+
+# Megamp internship hardware task: design rules.
+# Rename this file to match your project (for example battery_monitor.kicad_dru next to
+# battery_monitor.kicad_pro), then run Inspect > Design Rules Checker. Submit with zero errors.
+# Board size (max 50 x 50 mm) and 2 layers are checked separately from your .kicad_pcb file.
+
+(rule "Track width"
+  (constraint track_width (min 0.25mm)))
+
+(rule "Copper clearance"
+  (constraint clearance (min 0.2mm)))
+
+(rule "Copper to board edge"
+  (constraint edge_clearance (min 0.5mm)))
+
+(rule "Drill size"
+  (constraint hole_size (min 0.3mm)))
+
+(rule "Via size"
+  (condition "A.Type == 'Via'")
+  (constraint via_diameter (min 0.6mm)))
+
+(rule "Ring around holes"
+  (constraint annular_width (min 0.15mm)))
+
+(rule "Hole spacing"
+  (constraint hole_to_hole (min 0.5mm)))
+
+(rule "Silkscreen off pads"
+  (constraint silk_clearance (min 0.1mm)))

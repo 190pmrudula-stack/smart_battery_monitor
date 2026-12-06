@@ -1,0 +1,80 @@
+{
+  "devices": {
+    "1RN23EC190": {
+      "history": {
+        "-P8AyTk2fz-2M2bomq0n": {
+          "ms": 10000,
+          "state": "GOOD",
+          "t": 30,
+          "v": 13.8
+        },
+        "-P8Ayb666dmBQD8vpIg1": {
+          "ms": 20000,
+          "state": "GOOD",
+          "t": 30,
+          "v": 15
+        },
+        "-P8AyjAnrYluG4t_vuX7": {
+          "ms": 30000,
+          "state": "GOOD",
+          "t": 30,
+          "v": 13.14
+        },
+        "-P8AyrE0VFjWpPxYr1dw": {
+          "ms": 40000,
+          "state": "GOOD",
+          "t": 30,
+          "v": 13.07
+        },
+        "-P8Ayz06Ku-2RLKAYpCH": {
+          "ms": 50000,
+          "state": "GOOD",
+          "t": 30,
+          "v": 13.53
+        },
+        "-P8Az5eRyr7xbUFzDIdl": {
+          "ms": 60000,
+          "state": "GOOD",
+          "t": 30,
+          "v": 12.73
+        },
+        "-P8AzDlGkq2oDRQcxqu9": {
+          "ms": 70000,
+          "state": "GOOD",
+          "t": 30,
+          "v": 14.59
+        },
+        "-P8AzL8E7BCQ8dIE7ERA": {
+          "ms": 80000,
+          "state": "LOW",
+          "t": 30,
+          "v": 12.33
+        },
+        "-P8AzbwuvbLwZi6HsRXQ": {
+          "ms": 90000,
+          "state": "LOW",
+          "t": 30,
+          "v": 12.33
+        },
+        "-P8Azjlspq-RnGafzjZ1": {
+          "ms": 100000,
+          "state": "CRITICAL",
+          "t": 30,
+          "v": 0
+        },
+        "-P8AzuEwxBalgfFdRrg5": {
+          "ms": 110000,
+          "state": "CRITICAL",
+          "t": 30,
+          "v": 0
+        }
+      },
+      "latest": {
+        "ms": 110000,
+        "state": "CRITICAL",
+        "t": 30,
+        "v": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+Smart Battery Monitor - notes
+=============================
+
+1. Voltage divider (R1 top, R2 bottom)
+--------------------------------------
+Goal: the highest battery voltage the firmware handles (15 V) must give
+less than 3.3 V at VSENSE, the ESP32 ADC pin.
+
+  Vout = Vin x R2 / (R1 + R2)
+
+Needed ratio: R2 / (R1 + R2) < 3.3 / 15 = 0.22
+
+Chosen: R1 = 100 kOhm, R2 = 22 kOhm (both standard E12 values)
+
+  Ratio      = 22 / (100 + 22)   = 0.1803
+  At 15.0 V  : 15.0 x 0.1803     = 2.70 V   (below 3.3 V, about 0.6 V margin)
+  At 12.4 V  : 12.4 x 0.1803     = 2.24 V
+  At 11.8 V  : 11.8 x 0.1803     = 2.13 V
+  Divider current at 12 V: 12 / 122 kOhm = 98 uA (small drain on the battery)
+
+Why these values:
+- 2.70 V at full scale stays inside the range where the ESP32 ADC
+  (11 dB attenuation) is reasonably linear, which tops out near 3.1 V.
+- 100k/22k keeps battery drain under 0.1 mA, while the source impedance
+  (100k || 22k = 18 kOhm) is still low enough for the ADC.
+
+Note for real hardware: the Wokwi formula V = reading / 4095 x 15.0 assumes
+the pot covers 0-15 V over the full ADC range. With this divider the real
+conversion would be V = Vadc / 0.1803, using a calibrated Vadc
+(analogReadMilliVolts()) instead of the raw 4095 scale.
+
+2. PCB summary
+--------------
+- 2 layers, 48 x 48 mm. Megamp design rules file used; DRC: 0 violations,
+  0 unconnected pads (pcb/drc.rpt).
+- Signal tracks 0.3 mm (BAT+ 0.5 mm, 3V3 0.4 mm), clearance 0.25 mm.
+- GND is a copper pour on the bottom layer; two GND vias with a short
+  top-layer link join the two halves of the pour.
+- Net names exactly as specified: BAT+, GND, VSENSE, 3V3, DHT, LED_G,
+  LED_Y, LED_R, BUZ. J2 pin order: 3V3, GND, VSENSE, DHT, LED_G, LED_Y,
+  LED_R, BUZ.
+- 3 mm LEDs used: the 5 mm LED library footprint's silkscreen sits closer
+  than 0.1 mm to its pad.
+
+3. Firmware notes
+-----------------
+- Sensing, LEDs, buzzer and Serial run in loop() every 2 s.
+- Firebase uploads run in a separate FreeRTOS task, so a slow or dropped
+  Wi-Fi link never delays the LEDs or the Serial output.
+- Thresholds are float literals (12.4f), so a reading of exactly 12.40 V
+  is GOOD, as the spec requires.
+
+4. What I would add
+-------------------
+- 100 nF capacitor across R2 to filter noise at the ADC input.
+- Reverse-polarity protection on J1 (series Schottky diode or P-MOSFET)
+  and a polyfuse on BAT+.
+- TVS diode on BAT+ for spike protection.
+- Averaging several ADC samples and a two-point calibration of the divider.
+- Hysteresis (about 0.05 V) on the thresholds so the LEDs do not flicker
+  when the voltage sits right on a boundary.
+- A transistor driver for the buzzer instead of driving it straight from
+  the GPIO pin.
+- Firebase security rules with authentication instead of test mode.
+
+5. AI tools used
+----------------
+Claude (Anthropic) was used to help write the firmware, the Wokwi
+circuit file and to generate the KiCad schematic and PCB layout.
